@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-fraunces: "Fraunces", serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-marble-50 text-ink font-sans antialiased;
+}
+
+::selection {
+  @apply bg-brass-400/30 text-ink;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.eyebrow {
+  @apply text-xs font-semibold uppercase tracking-widest2 text-brass-600;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-sm bg-ink px-6 py-3 text-sm font-medium text-marble-50 transition-colors duration-300 hover:bg-brass-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-500;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-sm border border-ink/20 bg-transparent px-6 py-3 text-sm font-medium text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-marble-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-500;
+}
+
+.btn-ghost-light {
+  @apply inline-flex items-center justify-center gap-2 rounded-sm border border-marble-50/30 bg-transparent px-6 py-3 text-sm font-medium text-marble-50 transition-colors duration-300 hover:bg-marble-50 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-400;
+}
+
+.section-pad {
+  @apply px-6 py-20 sm:px-10 lg:px-16 lg:py-28;
+}
+
+.container-max {
+  @apply mx-auto w-full max-w-7xl;
+}
+
+.vein-divider {
+  @apply relative h-px w-full bg-ink/10;
+}
+
+.vein-divider::after {
+  content: "";
+  @apply absolute left-1/2 top-1/2 h-px w-24 -translate-x-1/2 -translate-y-1/2 bg-brass-500;
+}
